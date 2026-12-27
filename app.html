@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверь память</title>
+<style>:root{color-scheme:light dark;--a:#0b6e5f}body{font:17px/1.5 system-ui,sans-serif;max-width:600px;margin:auto;padding:16px}input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border-radius:8px}button{background:var(--a);color:#fff;border:0}div.q{border-left:4px solid var(--a);padding:8px 12px;margin:10px 0}</style></head><body>
+<h2>Проверь память</h2>
+<input id="t" placeholder="Тема, например: ток">
+<button id="show">Показать формулы</button>
+<button id="f">Название → напишу формулу</button>
+<button id="n">Формула → выберу название</button>
+<div id="out"></div>
+<script>
+const D={
+"Движение":["Скорость|v = s / t","Ускорение|a = (v - v0) / t","Путь при разгоне|s = v0*t + a*t^2/2"],
+"Силы":["Второй закон Ньютона|F = m*a","Сила тяжести|F = m*g","Закон Гука|F = k*x","Сила трения|F = μ*N"],
+"Давление и плотность":["Плотность|ρ = m / V","Давление|p = F / S","Давление жидкости|p = ρ*g*h","Сила Архимеда|F = ρ*g*V"],
+"Работа и энергия":["Работа|A = F*s","Мощность|N = A / t","Кинетическая энергия|E = m*v^2/2","Потенциальная энергия|E = m*g*h"],
+"Теплота":["Нагревание|Q = c*m*Δt","Плавление|Q = λ*m","Сгорание топлива|Q = q*m"],
+"Электрический ток":["Закон Ома|I = U / R","Мощность тока|P = U*I","Закон Джоуля-Ленца|Q = I^2*R*t","Сопротивление проводника|R = ρ*l/S"],
+"Квадратные уравнения":["Дискриминант|D = b^2 - 4*a*c","Корни уравнения|x = (-b ± √D) / (2*a)"],
+"Сокращённое умножение":["Квадрат суммы|(a+b)^2 = a^2 + 2*a*b + b^2","Квадрат разности|(a-b)^2 = a^2 - 2*a*b + b^2","Разность квадратов|a^2 - b^2 = (a-b)*(a+b)"],
+"Прогрессии":["n-й член арифметической|an = a1 + d*(n-1)","Сумма арифметической|S = (a1 + an)*n/2","n-й член геометрической|bn = b1*q^(n-1)"]};
+const $=i=>document.getElementById(i),low=s=>s.toLowerCase().replace(/ё/g,'е').trim();
+const norm=s=>low(s).replace(/[\s*·×]/g,'').replace(/²/g,'^2');
+const mix=a=>[...a].sort(()=>Math.random()-.5);
+const all=Object.entries(D).flatMap(([k,v])=>v.map(x=>{const[n,f]=x.split('|');return{k,n,f}}));
+function add(tag,text,p=$('out')){const e=document.createElement(tag);e.textContent=text;p.append(e);return e}
+function find(){
+  const t=low($('t').value);$('out').textContent='';
+  const r=t?all.filter(x=>low(x.k+' '+x.n).includes(t)):[];
+  if(!r.length)add('p','Напишите одну из тем: '+Object.keys(D).join(', '));
+  return r;
+}
+$('show').onclick=()=>find().forEach(x=>add('div',x.n+': '+x.f).className='q');
+function quiz(reverse){
+  const list=mix(find());let i=0,ok=0;
+  if(!list.length)return;
+  (function next(){
+    $('out').textContent='';
+    const x=list[i];
+    if(!x){add('h3','Верно: '+ok+' из '+list.length);return}
+    add('div',reverse?x.f:x.n).className='q';
+    const res=document.createElement('p');
+    const done=good=>{ok+=good;res.textContent=(good?'Верно! ':'Неверно. ')+x.n+': '+x.f;
+      $('out').querySelectorAll('button,input').forEach(e=>e.disabled=true);
+      add('button','Дальше').onclick=()=>{i++;next()}};
+    if(reverse){
+      mix([x.n,...mix(all.filter(y=>y.n!==x.n)).slice(0,3).map(y=>y.n)]).forEach(n=>add('button',n).onclick=()=>done(n===x.n?1:0));
+    }else{
+      const a=add('input','');a.placeholder='Формула';
+      add('button','Проверить').onclick=()=>done(norm(a.value)===norm(x.f)?1:0);
+    }
+    $('out').append(res);
+  })();
+}
+$('f').onclick=()=>quiz(false);$('n').onclick=()=>quiz(true);
+</script></body></html>
