@@ -1,10 +1,12 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверь память</title>
-<style>:root{color-scheme:light dark;--a:#0b6e5f}body{font:17px/1.5 system-ui,sans-serif;max-width:600px;margin:auto;padding:16px}input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border-radius:8px}button{background:var(--a);color:#fff;border:0}div.q{border-left:4px solid var(--a);padding:8px 12px;margin:10px 0}</style></head><body>
-<h2>Проверь память</h2>
+<style>:root{color-scheme:dark}body{font:17px/1.5 system-ui,sans-serif;max-width:600px;min-height:100vh;margin:auto;padding:16px;background:linear-gradient(160deg,#1b1147,#3a1358) fixed;color:#fff}h2{font-size:30px;text-align:center;margin:8px 0}input,button{font:inherit;width:100%;box-sizing:border-box;padding:13px;margin:5px 0;border-radius:16px;border:0}input{background:#fff;color:#1b1147}button{background:linear-gradient(90deg,#ff5f8f,#ff9d45);color:#1b1147;font-weight:700}button:active{transform:scale(.97)}button:disabled{opacity:.6}#chips button{width:auto;margin:3px;padding:6px 12px;font-size:14px;background:#ffffff22;color:#fff}div.q{background:#ffffff1c;border-radius:16px;padding:16px;margin:10px 0;font-size:20px}p.r{font-weight:700;font-size:19px}</style></head><body>
+<h2>🧠 Проверь память</h2>
+<div id="chips"></div>
 <input id="t" placeholder="Тема, например: ток">
 <button id="show">Показать формулы</button>
 <button id="f">Название → напишу формулу</button>
 <button id="n">Формула → выберу название</button>
+<button id="rnd">🎲 Блиц: 10 случайных</button>
 <div id="out"></div>
 <script>
 const D={
@@ -29,16 +31,24 @@ function find(){
   return r;
 }
 $('show').onclick=()=>find().forEach(x=>add('div',x.n+': '+x.f).className='q');
-function quiz(reverse){
-  const list=mix(find());let i=0,ok=0;
+const BAD=['Мимо! Учебник тебя не узнаёт 🙈','Ну ты и фантазёр! Такой формулы нет 😤','Ай-ай! А кто обещал выучить? 😠','Калькулятор в шоке 🤯','Двойка уже выехала за тобой 🚕'];
+const GOOD=['Красавчик! 🔥','Вот это мозг! 🧠','В точку! 🎯','Так держать! 🚀'];
+function quiz(reverse,list=mix(find())){
+  let i=0,ok=0,streak=0;const wrong=[];
   if(!list.length)return;
   (function next(){
     $('out').textContent='';
     const x=list[i];
-    if(!x){add('h3','Верно: '+ok+' из '+list.length);return}
+    if(!x){const p=Math.round(100*ok/list.length);
+      add('div',(p===100?'🏆 Идеально!':p>=70?'👍 Неплохо!':'📚 Иди учи!')+' Верно: '+ok+' из '+list.length+' ('+p+'%)').className='q';
+      if(wrong.length)add('button','🔁 Повторить ошибки ('+wrong.length+')').onclick=()=>quiz(reverse,mix(wrong));
+      return}
+    add('p','Вопрос '+(i+1)+' из '+list.length+' · ⭐ '+ok+' · 🔥 '+streak);
     add('div',reverse?x.f:x.n).className='q';
     const res=document.createElement('p');
-    const done=good=>{ok+=good;res.textContent=(good?'Верно! ':'Неверно. ')+x.n+': '+x.f;
+    res.className='r';
+    const done=good=>{ok+=good;streak=good?streak+1:0;if(!good)wrong.push(x);
+      res.textContent=mix(good?GOOD:BAD)[0]+' '+x.n+': '+x.f;
       $('out').querySelectorAll('button,input').forEach(e=>e.disabled=true);
       add('button','Дальше').onclick=()=>{i++;next()}};
     if(reverse){
@@ -50,5 +60,7 @@ function quiz(reverse){
     $('out').append(res);
   })();
 }
+Object.keys(D).forEach(k=>add('button',k,$('chips')).onclick=()=>{$('t').value=k;$('show').onclick()});
+$('rnd').onclick=()=>{$('t').value='';$('out').textContent='';quiz(true,mix(all).slice(0,10))};
 $('f').onclick=()=>quiz(false);$('n').onclick=()=>quiz(true);
 </script></body></html>
