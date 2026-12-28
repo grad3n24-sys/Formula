@@ -13,6 +13,8 @@ jobs:
         run: |
           mkdir -p p/app/src/main/assets p/app/src/main/java/com/memory/check
           cp app.html p/app/src/main/assets/
+          mkdir -p p/app/src/main/res/drawable-nodpi
+          cp icon.png p/app/src/main/res/drawable-nodpi/
           cat > p/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -28,7 +30,7 @@ jobs:
           EOF
           cat > p/app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-            <application android:label="Проверь память" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+            <application android:label="Проверь память" android:icon="@drawable/icon" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN"/>
