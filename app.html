@@ -1,12 +1,12 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверь память</title>
-<style>:root{color-scheme:dark}body{font:17px/1.5 system-ui,sans-serif;max-width:600px;min-height:100vh;margin:auto;padding:16px;background:linear-gradient(160deg,#1b1147,#3a1358) fixed;color:#fff}h2{font-size:30px;text-align:center;margin:8px 0}input,button{font:inherit;width:100%;box-sizing:border-box;padding:13px;margin:5px 0;border-radius:16px;border:0}input{background:#fff;color:#1b1147}button{background:linear-gradient(90deg,#ff5f8f,#ff9d45);color:#1b1147;font-weight:700}button:active{transform:scale(.97)}button:disabled{opacity:.6}#chips button{width:auto;margin:3px;padding:6px 12px;font-size:14px;background:#ffffff22;color:#fff}div.q{background:#ffffff1c;border-radius:16px;padding:16px;margin:10px 0;font-size:20px}p.r{font-weight:700;font-size:19px}</style></head><body>
-<h2>🧠 Проверь память</h2>
+<style>:root{color-scheme:light}body{font:17px/28px Georgia,serif;max-width:600px;margin:auto;min-height:100vh;padding:14px 16px 28px 34px;color:#1d2b53;background:linear-gradient(90deg,transparent 24px,#d9534f88 24px 25px,transparent 25px),linear-gradient(#c9d8ea 1px,transparent 1px) 0 0/100% 28px,#fdfcf7}h2{font-size:28px;margin:6px 0;border-bottom:3px double #1d2b53}input,button{font:inherit;width:100%;box-sizing:border-box;padding:9px 12px;margin:5px 0;border:2px solid #1d2b53;border-radius:4px;background:#fff;color:#1d2b53}button{text-align:left;box-shadow:2px 2px 0 #1d2b53}button:active{transform:translate(2px,2px);box-shadow:none}button:disabled{opacity:.5}#chips b{display:block;margin-top:8px}#chips button{width:auto;margin:3px 6px 3px 0;padding:2px 9px;font-size:15px}div.q{background:#fff;border-left:5px solid #d9534f;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}p.r{color:#b3261e;font-style:italic}</style></head><body>
+<h2>Проверь память</h2>
 <div id="chips"></div>
 <input id="t" placeholder="Тема, например: ток">
 <button id="show">Показать формулы</button>
 <button id="f">Название → напишу формулу</button>
 <button id="n">Формула → выберу название</button>
-<button id="rnd">🎲 Блиц: 10 случайных</button>
+<button id="rnd">Блиц: 10 случайных</button>
 <div id="out"></div>
 <script>
 const D={
@@ -18,7 +18,17 @@ const D={
 "Электрический ток":["Закон Ома|I = U / R","Мощность тока|P = U*I","Закон Джоуля-Ленца|Q = I^2*R*t","Сопротивление проводника|R = ρ*l/S"],
 "Квадратные уравнения":["Дискриминант|D = b^2 - 4*a*c","Корни уравнения|x = (-b ± √D) / (2*a)"],
 "Сокращённое умножение":["Квадрат суммы|(a+b)^2 = a^2 + 2*a*b + b^2","Квадрат разности|(a-b)^2 = a^2 - 2*a*b + b^2","Разность квадратов|a^2 - b^2 = (a-b)*(a+b)"],
-"Прогрессии":["n-й член арифметической|an = a1 + d*(n-1)","Сумма арифметической|S = (a1 + an)*n/2","n-й член геометрической|bn = b1*q^(n-1)"]};
+"Прогрессии":["n-й член арифметической|an = a1 + d*(n-1)","Сумма арифметической|S = (a1 + an)*n/2","n-й член геометрической|bn = b1*q^(n-1)"],
+"Химия: основы":["Количество вещества по массе|n = m / M","Количество вещества по объёму газа|n = V / Vm","Число частиц|N = n*NA","Массовая доля|w = m(вещества) / m(раствора)","Молярная концентрация|c = n / V","Относительная плотность газа|D = M1 / M2","Выход продукта|η = m(практ) / m(теор)"],
+"Химия: вещества":["Вода|H2O","Серная кислота|H2SO4","Соляная кислота|HCl","Азотная кислота|HNO3","Гидроксид натрия|NaOH","Карбонат кальция|CaCO3","Поваренная соль|NaCl","Углекислый газ|CO2","Аммиак|NH3","Метан|CH4"],
+"Математика":["Площадь прямоугольника|S = a*b","Периметр прямоугольника|P = 2*(a+b)","Объём параллелепипеда|V = a*b*c","Процент от числа|x = a*p/100","Среднее арифметическое двух чисел|m = (a+b)/2"],
+"Степени":["Умножение степеней|a^m * a^n = a^(m+n)","Деление степеней|a^m / a^n = a^(m-n)","Степень степени|(a^m)^n = a^(m*n)"],
+"Теорема Виета":["Сумма корней|x1 + x2 = -b/a","Произведение корней|x1*x2 = c/a"],
+"Треугольники":["Площадь треугольника|S = a*h/2","Формула Герона|S = √(p*(p-a)*(p-b)*(p-c))","Теорема Пифагора|c^2 = a^2 + b^2","Теорема косинусов|c^2 = a^2 + b^2 - 2*a*b*cos C","Теорема синусов|a/sin A = b/sin B = c/sin C"],
+"Фигуры и круг":["Площадь параллелограмма|S = a*h","Площадь трапеции|S = (a+b)*h/2","Площадь ромба|S = d1*d2/2","Площадь круга|S = π*r^2","Длина окружности|C = 2*π*r"],
+"Объёмы тел":["Объём куба|V = a^3","Объём цилиндра|V = π*r^2*h","Объём конуса|V = π*r^2*h/3","Объём шара|V = 4*π*r^3/3"]};
+const G={"Физика":["Движение","Силы","Давление и плотность","Работа и энергия","Теплота","Электрический ток"],"Химия":["Химия: основы","Химия: вещества"],"Математика":["Математика"],"Алгебра":["Степени","Квадратные уравнения","Теорема Виета","Сокращённое умножение","Прогрессии"],"Геометрия":["Треугольники","Фигуры и круг","Объёмы тел"]};
+const subj=k=>Object.keys(G).find(s=>G[s].includes(k));
 const $=i=>document.getElementById(i),low=s=>s.toLowerCase().replace(/ё/g,'е').trim();
 const norm=s=>low(s).replace(/[\s*·×]/g,'').replace(/²/g,'^2');
 const mix=a=>[...a].sort(()=>Math.random()-.5);
@@ -26,13 +36,13 @@ const all=Object.entries(D).flatMap(([k,v])=>v.map(x=>{const[n,f]=x.split('|');r
 function add(tag,text,p=$('out')){const e=document.createElement(tag);e.textContent=text;p.append(e);return e}
 function find(){
   const t=low($('t').value);$('out').textContent='';
-  const r=t?all.filter(x=>low(x.k+' '+x.n).includes(t)):[];
-  if(!r.length)add('p','Напишите одну из тем: '+Object.keys(D).join(', '));
+  const r=t?all.filter(x=>low(subj(x.k)+' '+x.k+' '+x.n).includes(t)):[];
+  if(!r.length)add('p','Напишите или выберите тему из списка выше.');
   return r;
 }
 $('show').onclick=()=>find().forEach(x=>add('div',x.n+': '+x.f).className='q');
-const BAD=['Мимо! Учебник тебя не узнаёт 🙈','Ну ты и фантазёр! Такой формулы нет 😤','Ай-ай! А кто обещал выучить? 😠','Калькулятор в шоке 🤯','Двойка уже выехала за тобой 🚕'];
-const GOOD=['Красавчик! 🔥','Вот это мозг! 🧠','В точку! 🎯','Так держать! 🚀'];
+const BAD=['Мимо! Учебник тебя не узнаёт','Ну ты и фантазёр! Такой формулы нет','Ай-ай! А кто обещал выучить?','Калькулятор в шоке','Двойка уже выехала за тобой'];
+const GOOD=['Красавчик!','Вот это мозг!','В точку!','Так держать!'];
 function quiz(reverse,list=mix(find())){
   let i=0,ok=0,streak=0;const wrong=[];
   if(!list.length)return;
@@ -40,10 +50,10 @@ function quiz(reverse,list=mix(find())){
     $('out').textContent='';
     const x=list[i];
     if(!x){const p=Math.round(100*ok/list.length);
-      add('div',(p===100?'🏆 Идеально!':p>=70?'👍 Неплохо!':'📚 Иди учи!')+' Верно: '+ok+' из '+list.length+' ('+p+'%)').className='q';
-      if(wrong.length)add('button','🔁 Повторить ошибки ('+wrong.length+')').onclick=()=>quiz(reverse,mix(wrong));
+      add('div',(p===100?'Идеально!':p>=70?'Неплохо!':'Иди учи!')+' Верно: '+ok+' из '+list.length+' ('+p+'%)').className='q';
+      if(wrong.length)add('button','Повторить ошибки ('+wrong.length+')').onclick=()=>quiz(reverse,mix(wrong));
       return}
-    add('p','Вопрос '+(i+1)+' из '+list.length+' · ⭐ '+ok+' · 🔥 '+streak);
+    add('p','Вопрос '+(i+1)+' из '+list.length+' · верно: '+ok+' · подряд: '+streak);
     add('div',reverse?x.f:x.n).className='q';
     const res=document.createElement('p');
     res.className='r';
@@ -52,7 +62,7 @@ function quiz(reverse,list=mix(find())){
       $('out').querySelectorAll('button,input').forEach(e=>e.disabled=true);
       add('button','Дальше').onclick=()=>{i++;next()}};
     if(reverse){
-      mix([x.n,...mix(all.filter(y=>y.n!==x.n)).slice(0,3).map(y=>y.n)]).forEach(n=>add('button',n).onclick=()=>done(n===x.n?1:0));
+      mix([x.n,...mix(all.filter(y=>y.n!==x.n&&y.f!==x.f&&subj(y.k)===subj(x.k))).slice(0,3).map(y=>y.n)]).forEach(n=>add('button',n).onclick=()=>done(n===x.n?1:0));
     }else{
       const a=add('input','');a.placeholder='Формула';
       add('button','Проверить').onclick=()=>done(norm(a.value)===norm(x.f)?1:0);
@@ -60,7 +70,7 @@ function quiz(reverse,list=mix(find())){
     $('out').append(res);
   })();
 }
-Object.keys(D).forEach(k=>add('button',k,$('chips')).onclick=()=>{$('t').value=k;$('show').onclick()});
+Object.entries(G).forEach(([g,ks])=>{add('b',g,$('chips'));ks.forEach(k=>add('button',k,$('chips')).onclick=()=>{$('t').value=k;$('show').onclick()})});
 $('rnd').onclick=()=>{$('t').value='';$('out').textContent='';quiz(true,mix(all).slice(0,10))};
 $('f').onclick=()=>quiz(false);$('n').onclick=()=>quiz(true);
 </script></body></html>
